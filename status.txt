@@ -1,0 +1,1 @@
+cd /workspaces/Visio-Vera-Website; git add status.txt; git -c user.name=x -c user.email=x@x commit -qm s; git push -q origin HEAD:status && echo PUSHED

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://visio-vera-website-zyberlane.vercel.app/sitemap.xml
