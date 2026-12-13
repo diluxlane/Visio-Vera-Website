@@ -285,11 +285,17 @@ def small(src, cap, q):
         im = im.resize((cap, round(im.height * cap / im.width)), Image.LANCZOS)
     save(im, src, q)
 
+def do_thumb(f):
+    return small(f, 480, 74)
+
+def do_poster(f):
+    return small(f, 1280, 76)
+
 if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=4) as ex:
         list(ex.map(photo, [f for f in glob.glob("media/img/*.jpg") if not f.endswith("-700.jpg")]))
-        list(ex.map(lambda f: small(f, 480, 74), glob.glob("media/thumb/*.jpg")))
-        list(ex.map(lambda f: small(f, 1280, 76), glob.glob("media/poster/*.jpg")))
+        list(ex.map(do_thumb, glob.glob("media/thumb/*.jpg")))
+        list(ex.map(do_poster, glob.glob("media/poster/*.jpg")))
     print("images compressed")
 PY
 python3 compress.py
